@@ -1,117 +1,94 @@
 
-# Transaction Dataset – Data Quality Report
+# Transaction Dataset – Data Dictionary
 
 ## 1. Dataset Overview
 
-- Dataset: Transactions
-- Source: data/raw/transactions.csv
-- Format: CSV
-- Total records: 1,000,000
-- Total columns: 18
-- Profiling chunk size: 50,000
+| Attribute | Description |
+|---|---|
+| Dataset | Transactions |
+| Source file | transactions.csv |
+| Records | 1,000,000 |
+| Columns | 18 |
+| Format | CSV |
+| Unique business key | order_id |
 
-## 2. Structural Validation
+## 2. Column Definitions
 
-- Expected records: 1,000,000
-- Actual records: 1,000,000
-- Expected columns: 18
-- Actual columns: 18
-- Structural validation: Passed
+| Column | Proposed SQL Type | Description |
+|---|---|---|
+| created_at | TIMESTAMP | Transaction creation timestamp |
+| order_id | BIGINT | Unique transaction identifier |
+| processed_at | TIMESTAMP | Transaction processing timestamp |
+| order_type | VARCHAR(30) | First-time or recurring transaction |
+| user_id | BIGINT | Customer identifier |
+| ip_country | CHAR(3) | Country associated with transaction IP |
+| currency | CHAR(3) | Original transaction currency |
+| amount | NUMERIC(18,2) | Transaction amount |
+| payment_method | VARCHAR(50) | Payment method |
+| order_payment_type | VARCHAR(50) | Recurring payment classification |
+| bin_country | CHAR(3) | Country associated with card BIN |
+| bank_id | BIGINT | Bank identifier |
+| psp_id | VARCHAR(50) | Payment service provider identifier |
+| has_refund | BOOLEAN | Indicates whether a refund exists |
+| refunded_amount | NUMERIC(18,2) | Refunded amount |
+| is_secured | BOOLEAN | Security indicator |
+| status | VARCHAR(20) | Transaction outcome |
+| error_code | VARCHAR(20) | Payment failure error identifier |
 
-## 3. Data Completeness
+## 3. Confirmed Categorical Values
 
-| Column | Missing Count | Missing % |
-|---|---:|---:|
-| error_code | 525,114 | 52.51% |
-| order_payment_type | 400,526 | 40.05% |
-| Other columns | 0 | 0% |
+### order_type
+- first
+- recurring
 
-Missing values in error_code correspond in count
-to successful transactions.
+### order_payment_type
+- 1-click
+- rebill
+- recurring
+- retry
+- NULL for first-time transactions
 
-Missing values in order_payment_type correspond in
-count to first-time transactions.
+### payment_method
+- card
+- googlepay
+- applepay
 
-These relationships require cross-tabulation validation.
+### status
+- success
+- fail
 
-## 4. Data Uniqueness
+### currency
+- CAD
+- EUR
+- GBP
+- MXN
+- PLN
+- UAH
+- USD
 
-- Unique order_id: 1,000,000
-- Duplicate order_id: 0
-- Null order_id: 0
+### psp_id
+- psp_alpha
+- psp_beta
+- psp_gamma
 
-## 5. Statistical Summary
+## 4. Confirmed Business Rules
 
-### Transaction amount
+1. order_id is unique across all 1 million records.
+2. order_id cannot be NULL.
+3. First-time transactions have NULL order_payment_type.
+4. Recurring transactions have populated order_payment_type.
+5. Successful transactions have NULL error_code.
+6. Failed transactions have populated error_code.
+7. Transaction amount cannot be negative in the profiled data.
+8. Refunded amount cannot be negative in the profiled data.
+9. processed_at is not earlier than created_at.
+10. Refund indicators are consistent with refunded amounts.
 
-- Total numeric amount: 115,133,692.57
-- Minimum: 0.78
-- Maximum: 8,240.00
-- Average: 115.13
+## 5. Data Modelling Notes
 
-Note: These figures aggregate multiple currencies
-and must not be interpreted as consolidated financial
-measures.
-
-### Refund amount
-
-- Total numeric refunded_amount: 2,339,364.02
-- Minimum: 0
-- Maximum: 6,190.00
-- Average: 2.34
-
-Note: Refund values are also across mixed currencies.
-
-## 6. Categorical Analysis
-
-### Transaction status
-
-- Success: 525,114 (52.51%)
-- Fail: 474,886 (47.49%)
-
-### Payment method
-
-- Card: 700,600
-- Google Pay: 149,830
-- Apple Pay: 149,570
-
-### PSP
-
-- psp_alpha: 334,013
-- psp_beta: 333,027
-- psp_gamma: 332,960
-
-### Transaction type
-
-- Recurring: 599,474
-- First-time: 400,526
-
-## 7. Business Rule Validation
-
-- Negative transaction amounts: 0
-- Negative refund amounts: 0
-- Invalid created_at timestamps: 0
-- Invalid processed_at timestamps: 0
-- Negative processing durations: 0
-- Refund indicator mismatches: 0
-
-## 8. Processing Time
-
-- Average: 35.36 seconds
-- Minimum: 2 seconds
-- Maximum: 7,199 seconds
-
-Further investigation is required for long processing
-durations.
-
-## 9. Conclusion
-
-The dataset passed initial structural, uniqueness,
-completeness and business-rule checks.
-
-Two columns contain missing values that may be
-structurally meaningful rather than erroneous.
-
-Further cross-tabulation, currency-specific analysis
-and processing-time distribution analysis are required
-before finalising the data model.
+- Preserve original currency.
+- Do not aggregate different currencies without FX conversion.
+- Treat error_code as a string identifier.
+- Preserve meaningful NULL values.
+- Use order_id as the natural business key.
+- Revalidate business rules during ETL.
