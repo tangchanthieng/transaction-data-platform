@@ -1,50 +1,117 @@
 
-### Transaction Dataset – Data Quality Report
+# Transaction Dataset – Data Quality Report
 
-### 1. Dataset Overview
+## 1. Dataset Overview
 
-- Dataset name: transactions
-- Source file: data/raw/transactions.csv
-- File format: CSV
+- Dataset: Transactions
+- Source: data/raw/transactions.csv
+- Format: CSV
 - Total records: 1,000,000
 - Total columns: 18
-- Encoding: UTF-8 (BOM-aware reading)
+- Profiling chunk size: 50,000
 
-### 2. Structural Validation
+## 2. Structural Validation
 
-| Validation | Expected | Actual | Result |
-| ---: | ---: | ---: | ---: |
-| Total records | 1,000,000 | 1,000,000 | Pass |
-| Total columns | 18 | 18 | Pass |
-| Column names | 18 expected | 18 found | Pass |
+- Expected records: 1,000,000
+- Actual records: 1,000,000
+- Expected columns: 18
+- Actual columns: 18
+- Structural validation: Passed
 
-All expected columns were found in the source dataset.
+## 3. Data Completeness
 
-### 3. Data Completeness
+| Column | Missing Count | Missing % |
+|---|---:|---:|
+| error_code | 525,114 | 52.51% |
+| order_payment_type | 400,526 | 40.05% |
+| Other columns | 0 | 0% |
 
-Pending Task 1.6.
+Missing values in error_code correspond in count
+to successful transactions.
 
-### 4. Data Uniqueness
+Missing values in order_payment_type correspond in
+count to first-time transactions.
 
-Pending Task 1.6.
+These relationships require cross-tabulation validation.
 
-### 5. Statistical Summary
+## 4. Data Uniqueness
 
-Pending Task 1.6.
+- Unique order_id: 1,000,000
+- Duplicate order_id: 0
+- Null order_id: 0
 
-### 6. Categorical Analysis
+## 5. Statistical Summary
 
-Pending Task 1.6.
+### Transaction amount
 
-### 7. Business Rule Validation
+- Total numeric amount: 115,133,692.57
+- Minimum: 0.78
+- Maximum: 8,240.00
+- Average: 115.13
 
-Pending Task 1.6.
+Note: These figures aggregate multiple currencies
+and must not be interpreted as consolidated financial
+measures.
 
-### 8. Data Quality Issues
+### Refund amount
 
-Pending Task 1.6.
+- Total numeric refunded_amount: 2,339,364.02
+- Minimum: 0
+- Maximum: 6,190.00
+- Average: 2.34
 
-### 9. Conclusion
+Note: Refund values are also across mixed currencies.
 
-The source dataset passed initial structural validation.
-Further profiling is required before ETL development.
+## 6. Categorical Analysis
+
+### Transaction status
+
+- Success: 525,114 (52.51%)
+- Fail: 474,886 (47.49%)
+
+### Payment method
+
+- Card: 700,600
+- Google Pay: 149,830
+- Apple Pay: 149,570
+
+### PSP
+
+- psp_alpha: 334,013
+- psp_beta: 333,027
+- psp_gamma: 332,960
+
+### Transaction type
+
+- Recurring: 599,474
+- First-time: 400,526
+
+## 7. Business Rule Validation
+
+- Negative transaction amounts: 0
+- Negative refund amounts: 0
+- Invalid created_at timestamps: 0
+- Invalid processed_at timestamps: 0
+- Negative processing durations: 0
+- Refund indicator mismatches: 0
+
+## 8. Processing Time
+
+- Average: 35.36 seconds
+- Minimum: 2 seconds
+- Maximum: 7,199 seconds
+
+Further investigation is required for long processing
+durations.
+
+## 9. Conclusion
+
+The dataset passed initial structural, uniqueness,
+completeness and business-rule checks.
+
+Two columns contain missing values that may be
+structurally meaningful rather than erroneous.
+
+Further cross-tabulation, currency-specific analysis
+and processing-time distribution analysis are required
+before finalising the data model.
