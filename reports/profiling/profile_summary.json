@@ -1,0 +1,154 @@
+{
+    "dataset": "D:\\Personal\\My Project\\transaction-data-platform\\data\\raw\\transactions.csv",
+    "total_records": 1000000,
+    "expected_records": 1000000,
+    "record_count_matches": true,
+    "total_columns": 18,
+    "chunk_size": 50000,
+    "uniqueness": {
+        "unique_order_ids": 1000000,
+        "null_order_ids": 0,
+        "duplicate_order_ids": 0
+    },
+    "missing_values": {
+        "created_at": 0,
+        "order_id": 0,
+        "processed_at": 0,
+        "order_type": 0,
+        "user_id": 0,
+        "ip_country": 0,
+        "currency": 0,
+        "amount": 0,
+        "payment_method": 0,
+        "order_payment_type": 400526,
+        "bin_country": 0,
+        "bank_id": 0,
+        "psp_id": 0,
+        "has_refund": 0,
+        "refunded_amount": 0,
+        "is_secured": 0,
+        "status": 0,
+        "error_code": 525114
+    },
+    "numeric_statistics": {
+        "amount": {
+            "valid_count": 1000000,
+            "invalid_count": 0,
+            "total": 115133692.57,
+            "minimum": 0.78,
+            "maximum": 8240.0,
+            "average": 115.13369257
+        },
+        "refunded_amount": {
+            "valid_count": 1000000,
+            "invalid_count": 0,
+            "total": 2339364.02,
+            "minimum": 0.0,
+            "maximum": 6190.0,
+            "average": 2.33936402
+        }
+    },
+    "business_rules": {
+        "negative_amounts": 0,
+        "negative_refunds": 0,
+        "invalid_created_at": 0,
+        "invalid_processed_at": 0,
+        "negative_processing_times": 0,
+        "refund_indicator_mismatches": 0
+    },
+    "processing_time_seconds": {
+        "valid_count": 1000000,
+        "average": 35.362397,
+        "minimum": 2.0,
+        "maximum": 7199.0
+    },
+    "transaction_status": {
+        "success": 525114,
+        "failure": 474886,
+        "other_or_missing": 0,
+        "success_rate_percent": 52.511399999999995,
+        "failure_rate_percent": 47.4886
+    },
+    "boolean_distributions": {
+        "has_refund": {
+            "False": 962986,
+            "True": 37014
+        },
+        "is_secured": {
+            "False": 957663,
+            "True": 42337
+        }
+    },
+    "categorical_distributions": {
+        "order_type": {
+            "recurring": 599474,
+            "first": 400526
+        },
+        "ip_country": {
+            "USA": 500471,
+            "CAN": 150032,
+            "UKR": 60233,
+            "GBR": 60159,
+            "FRA": 59892,
+            "DEU": 59767,
+            "POL": 59636,
+            "MEX": 49810
+        },
+        "currency": {
+            "USD": 500471,
+            "CAD": 150032,
+            "EUR": 119659,
+            "UAH": 60233,
+            "GBP": 60159,
+            "PLN": 59636,
+            "MXN": 49810
+        },
+        "payment_method": {
+            "card": 700600,
+            "googlepay": 149830,
+            "applepay": 149570
+        },
+        "order_payment_type": {
+            "(Missing)": 400526,
+            "retry": 150305,
+            "1-click": 150196,
+            "rebill": 149670,
+            "recurring": 149303
+        },
+        "bin_country": {
+            "USA": 438294,
+            "CAN": 146130,
+            "UKR": 70981,
+            "GBR": 70789,
+            "FRA": 70623,
+            "DEU": 70487,
+            "POL": 70468,
+            "MEX": 62228
+        },
+        "psp_id": {
+            "psp_alpha": 334013,
+            "psp_beta": 333027,
+            "psp_gamma": 332960
+        },
+        "status": {
+            "success": 525114,
+            "fail": 474886
+        },
+        "error_code": {
+            "(Missing)": 525114,
+            "3.02": 150121,
+            "3.08": 90293,
+            "3.10": 76797,
+            "2.12": 44700,
+            "2.01": 43696,
+            "3.04": 42896,
+            "4.09": 17647,
+            "4.03": 1520,
+            "3.01": 1468,
+            "0.01": 1468,
+            "5.01": 1456,
+            "3.05": 1442,
+            "2.03": 1382
+        }
+    }
+}
