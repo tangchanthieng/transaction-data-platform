@@ -158,6 +158,17 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.env.*
+
+!.env.example
+
+# Docker and local configuration
+*.log
+
+# Generated transaction data
+data/raw/*
+data/batch/*
+data/processed/*
 
 # Conda environments
 conda-meta/
