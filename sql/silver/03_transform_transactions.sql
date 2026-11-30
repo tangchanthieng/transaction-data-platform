@@ -3,6 +3,7 @@
 -- Silver transformation procedure
 -- Purpose: Validate and transform one Bronze batch into Silver.
 -- Execution tracking is managed by Airflow.
+-- Refund excess is retained and flagged, not rejected.
 -- ============================================================
 
 CREATE OR REPLACE PROCEDURE silver.transform_transactions_batch(
@@ -59,7 +60,6 @@ BEGIN
     END IF;
 
     -- 4. Create a temporary validation dataset.
-    --    Recreated for every procedure execution.
 
     DROP TABLE IF EXISTS pg_temp.silver_batch_validation;
 
@@ -151,11 +151,6 @@ BEGIN
                     END,
 
                     CASE
-                        WHEN p.parsed_refunded_amount > p.amount
-                        THEN 'refunded_amount_exceeds_transaction_amount'
-                    END,
-
-                    CASE
                         WHEN p.currency IS NULL
                           OR LENGTH(BTRIM(p.currency)) <> 3
                         THEN 'invalid_currency_code_length'
@@ -193,6 +188,7 @@ BEGIN
     FROM silver_batch_validation;
 
     -- 6. Insert valid records into Silver.
+    --    Refund excess is retained and flagged.
     --    ON CONFLICT makes retries safe for existing order IDs.
 
     INSERT INTO silver.transactions (
@@ -211,6 +207,7 @@ BEGIN
         psp_id,
         has_refund,
         refunded_amount,
+        refund_exceeds_amount,
         is_secured,
         status,
         error_code,
@@ -235,6 +232,7 @@ BEGIN
         LOWER(NULLIF(BTRIM(psp_id), '')),
         has_refund,
         ROUND(parsed_refunded_amount, 2),
+        COALESCE(parsed_refunded_amount > amount, FALSE),
         is_secured,
         LOWER(NULLIF(BTRIM(status), '')),
         NULLIF(BTRIM(error_code), ''),
@@ -261,6 +259,7 @@ BEGIN
         psp_id = EXCLUDED.psp_id,
         has_refund = EXCLUDED.has_refund,
         refunded_amount = EXCLUDED.refunded_amount,
+        refund_exceeds_amount = EXCLUDED.refund_exceeds_amount,
         is_secured = EXCLUDED.is_secured,
         status = EXCLUDED.status,
         error_code = EXCLUDED.error_code,
