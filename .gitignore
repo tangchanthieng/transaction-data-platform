@@ -165,6 +165,18 @@ venv.bak/
 # Docker and local configuration
 *.log
 
+# Airflow runtime files
+airflow/logs/
+airflow/config/airflow.cfg
+airflow/config/standalone_admin_password.txt
+airflow/airflow.db
+airflow/airflow.db-shm
+airflow/airflow.db-wal
+airflow/webserver_config.py
+airflow/.airflowignore
+airflow/plugins/__pycache__/
+airflow/dags/__pycache__/
+
 # Generated transaction data
 data/raw/*
 data/batch/*
@@ -232,3 +244,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Google service account credentials
+credentials/
