@@ -1,0 +1,7 @@
+﻿google-api-python-client
+google-auth
+psycopg2-binary
+pandas
+numpy
+python-dotenv
+pyyaml
