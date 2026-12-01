@@ -160,7 +160,11 @@ def transform_silver(batch_id: str, execution_id: int):
     print("[PASS] Silver transformation completed.")
 
 
-def run_batch_etl(batch_id: str):
+def run_batch_etl(
+    batch_id: str,
+    dag_id: str | None = None,
+    dag_run_id: str | None = None,
+):
     """Execute the complete ETL workflow for one batch."""
 
     batch_id = validate_batch_id(batch_id)
@@ -172,6 +176,8 @@ def run_batch_etl(batch_id: str):
     execution_id = start_execution(
         batch_id=batch_id,
         pipeline_name="transaction_etl",
+        dag_id=dag_id,
+        dag_run_id=dag_run_id,
     )
 
     try:
