@@ -1,0 +1,39 @@
+services:
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: transaction-superset:local
+    container_name: transaction_superset
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      SUPERSET_CONFIG_PATH: /app/superset_config.py
+      SUPERSET_LOAD_EXAMPLES: "false"
+
+    ports:
+      - "127.0.0.1:8088:8088"
+
+    volumes:
+      - ./superset_config.py:/app/superset_config.py:ro
+      - superset_home:/app/superset_home
+
+    command:
+      - /app/docker/entrypoints/run-server.sh
+
+    mem_limit: 1400m
+    shm_size: 256mb
+
+    networks:
+      - transaction_network
+
+volumes:
+  superset_home:
+
+networks:
+  transaction_network:
+    external: true
+    name: transaction-data-platform_transaction_network
