@@ -337,8 +337,6 @@ git clone <https://github.com/tangchanthieng/transaction-data-platform>
 cd transaction-data-platform
 ```
 
-Replace the placeholder with the actual repository URL.
-
 ### 11.3 Create a Python Virtual Environment
 
 ```powershell
@@ -390,8 +388,6 @@ Airflow uses Google Sheets and warehouse environment variables, including:
 The Google service account JSON file must be placed in the expected credentials directory.
 
 Configure Superset's environment separately in `superset/.env`.
-
-**Security:** Never commit `.env` files, service account JSON files, passwords, encryption keys or other credentials to Git.
 
 ### 11.5 Start PostgreSQL and n8n
 
